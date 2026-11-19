@@ -1,0 +1,23 @@
+<!--
+  Supabase → Authentication → Emails → Templates → "Change email address"
+  Asunto sugerido:  Confirma tu nuevo correo en Pedilo
+  Pega este HTML completo en el cuadro "Message body".
+-->
+<div style="background:#f5f5fb;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;">
+  <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:20px;padding:32px;border:1px solid #e8e8f3;">
+    <p style="margin:0 0 20px;font-size:22px;font-weight:800;color:#5b3df5;">Pedilo</p>
+    <h1 style="margin:0 0 12px;font-size:24px;line-height:1.2;color:#11112b;">Confirma tu nuevo correo</h1>
+    <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#565676;">
+      Pediste cambiar el correo de tu cuenta de <b>{{ .Email }}</b> a <b>{{ .NewEmail }}</b>. Confirma el cambio con este botón.
+    </p>
+    <p style="margin:0 0 24px;">
+      <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email_change&next=/panel"
+         style="display:inline-block;background:#5b3df5;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:14px;">
+        Confirmar el cambio
+      </a>
+    </p>
+    <p style="margin:0;font-size:14px;line-height:1.5;color:#7b7b99;">
+      Si no fuiste tú, ignora este correo y cambia tu contraseña por seguridad.
+    </p>
+  </div>
+</div>

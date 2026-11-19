@@ -15,7 +15,11 @@ export function LoginForm() {
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [accepted, setAccepted] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(
+    params.get("error") === "enlace"
+      ? { ok: false, text: "Ese enlace del correo venció o ya se usó. Si olvidaste tu contraseña, pide uno nuevo abajo." }
+      : null,
+  );
   const [busy, setBusy] = useState(false);
   const signup = mode === "signup";
 
@@ -104,7 +108,13 @@ export function LoginForm() {
                 </div>
               </div>
 
-              {signup && (
+              {!signup && (
+              <p className="-mt-1 text-right text-sm">
+                <Link href="/recuperar" className="font-semibold text-brand-ink underline-offset-2 hover:underline">¿Olvidaste tu contraseña?</Link>
+              </p>
+            )}
+
+            {signup && (
               <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-bg p-3.5 text-sm">
                 <input type="checkbox" required checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[var(--brand)]" />
                 <span>

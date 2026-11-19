@@ -39,6 +39,36 @@ En Supabase → **Authentication → URL Configuration**:
 - [ ] En **Authentication → Providers → Email**, decide si exigirás confirmar el correo.
 - [ ] Cambiaste las contraseñas que usaste durante las pruebas.
 
+## Correos reales con Brevo (confirmar cuenta y recuperar contraseña)
+
+El correo gratis de Supabase solo envía a tu equipo. Para que le lleguen a cualquier vendedor, conecta Brevo (300 correos/día gratis).
+
+**1. En Brevo**
+1. Entra a **SMTP & API → SMTP** y copia: servidor `smtp-relay.brevo.com`, puerto `587`, tu **login SMTP** (algo como `xxxx@smtp-brevo.com`).
+2. Pulsa **Generate a new SMTP key** y copia la clave (es distinta a la clave de API; solo se muestra una vez).
+3. Ve a **Senders, Domains & Dedicated IPs → Senders** y **verifica** el correo desde el que enviarás (te llega un código). Ese será el remitente.
+   - Con un Gmail como remitente funciona para el piloto, pero algunos correos pueden caer en spam. Lo ideal es un correo de **tu propio dominio** con SPF/DKIM verificados en Brevo (Domains).
+
+**2. En Supabase** (Authentication → Emails → **SMTP Settings** → Enable custom SMTP)
+- Sender email: el remitente verificado en Brevo · Sender name: `Pedilo`
+- Host: `smtp-relay.brevo.com` · Port: `587`
+- Username: tu login SMTP · Password: la SMTP key
+- Guarda. Luego, en **Rate Limits**, sube el límite de correos por hora si lo necesitas.
+
+**3. Plantillas** (Authentication → Emails → **Templates**)
+Copia el contenido de cada archivo de [`supabase/email-templates`](supabase/email-templates) en su plantilla:
+| Plantilla de Supabase | Archivo |
+|---|---|
+| Confirm sign up | `confirm-signup.html` |
+| Reset password | `reset-password.html` |
+| Change email address | `change-email.html` |
+
+Estas plantillas usan un enlace que funciona **aunque abras el correo en otro dispositivo** (por ejemplo, lo pides en la PC y lo abres en el celular).
+
+**4. Activa la confirmación** en Authentication → Sign In / Providers → Email → **Confirm email**.
+
+**5. Prueba:** entra a `/recuperar` con un correo registrado. Debe llegar el correo con el botón "Crear contraseña nueva".
+
 ## Que Supabase no se pause (plan gratis)
 
 El plan gratis de Supabase **pausa el proyecto tras 7 días sin actividad**. Pedilo trae un "ping" en `/api/keep-alive` que hace una consulta mínima a la base de datos.

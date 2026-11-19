@@ -11,6 +11,7 @@ Tu tienda en un link: catálogo, pedidos ordenados por WhatsApp, QR de cobro y l
 - **Panel de administrador** (`/admin`): clientes, pagos por QR, estadísticas de la plataforma, mensajes de vendedores, registro de acciones y ajustes (límites y precio de los planes).
 - **Avisos de pedidos** en vivo y notificaciones push al celular.
 - **Términos y privacidad** públicos (`/terminos`, `/privacidad`), editables desde Admin → Legal.
+- **Recuperar contraseña** (`/recuperar`) y confirmación de cuenta por correo (Brevo; ver [`DEPLOY.md`](DEPLOY.md)).
 - **Ping diario** (`/api/keep-alive`) para que Supabase gratis no se pause; ver [`DEPLOY.md`](DEPLOY.md).
 
 ## Puesta en marcha
