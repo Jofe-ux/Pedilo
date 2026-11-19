@@ -1,26 +1,214 @@
 @import "tailwindcss";
 
+/* ───────── Pedilo · interfaz moderna ─────────
+   Violeta eléctrico como marca, lima como acento, superficies blancas sobre
+   un fondo gris-lavanda, tinta casi negra. Verde = dinero cobrado, ámbar = por cobrar. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #f5f5fb;
+  --surface: #ffffff;
+  --ink: #11112b;
+  --ink-2: #565676;
+  --ink-3: #7b7b99;
+  --line: #e8e8f3;
+  --line-strong: #d3d3e6;
+
+  --brand: #5b3df5;
+  --brand-dark: #4623e0;
+  --brand-soft: #eeeaff;
+  --brand-ink: #3a21c0;
+  --lime: #d6f73c;
+
+  --green: #12a150;
+  --green-soft: #e3f7ec;
+  --green-ink: #0a6b36;
+  --amber: #f59e0b;
+  --amber-soft: #fff3d6;
+  --amber-ink: #85500a;
+  --red: #e5384b;
+  --red-soft: #ffe9ec;
+  --red-ink: #b4182b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-lime: var(--lime);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-green-ink: var(--green-ink);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-amber-ink: var(--amber-ink);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --color-red-ink: var(--red-ink);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { background: var(--bg); scrollbar-color: var(--line-strong) var(--bg); }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection { background: var(--lime); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
+  input, textarea, select { caret-color: var(--brand); }
+  ::placeholder { color: var(--ink-3); }
+  h1, h2, h3 { text-wrap: balance; }
+  /* Con una ventana abierta, la página de fondo no se desplaza */
+  body:has(dialog[open]) { overflow: hidden; }
+}
+
+/* Todo lo propio vive en la capa "components" para que las utilidades de Tailwind
+   (pl-11, text-xl…) siempre puedan sobrescribirlo. */
+@layer components {
+  .display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* Botones */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.6rem 1.15rem;
+    border-radius: 0.875rem; border: 1px solid transparent;
+    font-weight: 600; font-size: 0.95rem; line-height: 1.2;
+    cursor: pointer; user-select: none; white-space: nowrap;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms, box-shadow 160ms, border-color 160ms, opacity 160ms;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 1px 2px rgba(17,17,43,.2), 0 8px 20px -8px rgba(91,61,245,.65); }
+  .btn-primary:hover:not(:disabled) { background: var(--brand-dark); box-shadow: 0 1px 2px rgba(17,17,43,.2), 0 12px 24px -8px rgba(91,61,245,.75); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover:not(:disabled) { background: #26264a; }
+  .btn-lime { background: var(--lime); color: var(--ink); }
+  .btn-lime:hover:not(:disabled) { background: #c8ee1a; }
+  .btn-soft { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+  .btn-soft:hover:not(:disabled) { border-color: var(--brand); color: var(--brand-ink); background: var(--brand-soft); }
+  .btn-ghost { background: transparent; color: var(--ink-2); }
+  .btn-ghost:hover:not(:disabled) { background: rgba(17,17,43,.06); color: var(--ink); }
+  .btn-danger { background: var(--red-soft); color: var(--red-ink); }
+  .btn-danger:hover:not(:disabled) { background: #ffd6db; }
+  .btn-sm { min-height: 2.25rem; padding: 0.4rem 0.85rem; font-size: 0.875rem; border-radius: 0.7rem; }
+
+  /* Campos */
+  .label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.35rem; }
+  .hint { font-size: 0.8125rem; color: var(--ink-2); margin-top: 0.35rem; }
+  .input {
+    width: 100%; min-height: 3rem; padding: 0.65rem 0.9rem;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line-strong); border-radius: 0.875rem;
+    font-size: 1rem; /* 16px evita el zoom automático en iOS */
+    transition: border-color 160ms, box-shadow 160ms;
+  }
+  .input:hover { border-color: var(--ink-3); }
+  .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+
+  /* Superficies */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(17,17,43,.04), 0 10px 30px -18px rgba(17,17,43,.25);
+  }
+  .glass {
+    background: rgba(255,255,255,.78);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Ventana del pedido: hoja desde abajo en celular, panel lateral en pantallas grandes */
+  .cart-dialog {
+    position: fixed; inset: auto 0 0 0;
+    margin: 0; padding: 0; border: 0;
+    width: 100%; max-width: none; height: auto; max-height: 92dvh;
+    background: var(--surface); color: var(--ink);
+    border-radius: 1.75rem 1.75rem 0 0;
+    box-shadow: 0 -20px 60px -20px rgba(17,17,43,.5);
+    overflow: hidden;
+  }
+  .cart-dialog[open] { display: flex; flex-direction: column; animation: sheet-up 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .cart-dialog::backdrop { background: rgba(17,17,43,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade-in 240ms ease-out; }
+  @media (min-width: 768px) {
+    .cart-dialog { inset: 0 0 0 auto; width: 30rem; height: 100dvh; max-height: none; border-radius: 1.75rem 0 0 1.75rem; }
+    .cart-dialog[open] { animation-name: sheet-in; }
+  }
+
+  /* Ventana de confirmación */
+  .confirm-dialog {
+    margin: auto; padding: 0; border: 0;
+    width: calc(100% - 2rem); max-width: 28rem;
+    background: var(--surface); color: var(--ink);
+    border-radius: 1.75rem;
+    box-shadow: 0 30px 80px -20px rgba(17,17,43,.55);
+  }
+  .confirm-dialog[open] { animation: pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .confirm-dialog::backdrop { background: rgba(17,17,43,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade-in 200ms ease-out; }
+  .btn-red { background: var(--red); color: #fff; box-shadow: 0 8px 20px -8px rgba(229,56,75,.7); }
+  .btn-red:hover:not(:disabled) { background: #cc2538; }
+
+  /* Etiquetas de estado */
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    padding: 0.2rem 0.6rem; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 700; line-height: 1.3;
+  }
+  .badge-green { background: var(--green-soft); color: var(--green-ink); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber-ink); }
+  .badge-red { background: var(--red-soft); color: var(--red-ink); }
+  .badge-brand { background: var(--brand-soft); color: var(--brand-ink); }
+  .badge-mute { background: var(--line); color: var(--ink-2); }
+
+  /* Movimiento */
+  .rise { animation: rise 460ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .pop { animation: pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .lift { transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms; }
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(17,17,43,.04), 0 18px 36px -16px rgba(17,17,43,.35); }
+  .skeleton {
+    border-radius: 1rem;
+    background: linear-gradient(90deg, var(--line) 25%, #f3f3fa 50%, var(--line) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes rise { from { opacity: 0.6; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0.4; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@keyframes sheet-in { from { transform: translateX(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 100% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }
