@@ -6,10 +6,14 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Eye, EyeOff, Loader2, ShieldCheck, Store } from "lucide-react";
 import { getBrowserClient } from "@/lib/supabase/browser";
+import { isValidPhone, localPhone, normalizePhone } from "@/lib/phone";
 
 /** Datos de acceso de la persona: nombre, correo y contraseña. Lo usan el admin y los vendedores. */
-export function AccountForm({ email, name, isAdmin }: { email: string; name: string; isAdmin: boolean }) {
+export function AccountForm({
+  email, name, isAdmin, store,
+}: { email: string; name: string; isAdmin: boolean; store?: { id: string; whatsapp: string } }) {
   const router = useRouter();
+  const [phone, setPhone] = useState(localPhone(store?.whatsapp));
   const [n, setN] = useState(name);
   const [mail, setMail] = useState(email);
   const [pass, setPass] = useState("");
@@ -22,38 +26,52 @@ export function AccountForm({ email, name, isAdmin }: { email: string; name: str
   const emailChanged = mail.trim().toLowerCase() !== email.toLowerCase();
   const wantsPass = pass.length > 0;
   const sensitive = emailChanged || wantsPass;
+  const nameChanged = n.trim() !== name;
+  const newWhatsapp = normalizePhone(phone);
+  const phoneChanged = !!store && newWhatsapp !== normalizePhone(store.whatsapp);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (phoneChanged && !isValidPhone(newWhatsapp)) return setError("Tu WhatsApp debe tener 8 dígitos, por ejemplo 71234567.");
     if (wantsPass && pass.length < 6) return setError("La nueva contraseña debe tener al menos 6 caracteres.");
     if (wantsPass && pass !== pass2) return setError("Las dos contraseñas nuevas no coinciden.");
     if (sensitive && !current) return setError("Escribe tu contraseña actual para confirmar que eres tú.");
-    if (!sensitive && n.trim() === name) return setError("No hay cambios para guardar.");
+    if (!sensitive && !nameChanged && !phoneChanged) return setError("No hay cambios para guardar.");
 
     setBusy(true);
     const supabase = getBrowserClient();
     try {
-      if (sensitive) {
-        const { error: authError } = await supabase.auth.signInWithPassword({ email, password: current });
-        if (authError) { setError("La contraseña actual no es correcta."); return; }
+      // El WhatsApp es el número donde llegan los pedidos: se guarda en la tienda.
+      if (phoneChanged && store) {
+        const { error: phoneError } = await supabase.from("stores").update({ whatsapp: newWhatsapp }).eq("id", store.id);
+        if (phoneError) { setError("No se pudo guardar tu WhatsApp. Intenta de nuevo."); return; }
       }
-      const { error: upError } = await supabase.auth.updateUser({
-        ...(emailChanged ? { email: mail.trim() } : {}),
-        ...(wantsPass ? { password: pass } : {}),
-        data: { name: n.trim() },
-      });
-      if (upError) { setError(upError.message.includes("same") ? "La nueva contraseña debe ser distinta a la actual." : upError.message); return; }
 
-      if (isAdmin) {
-        const changed = [emailChanged && "correo", wantsPass && "contraseña", n.trim() !== name && "nombre"].filter(Boolean).join(", ");
-        await supabase.rpc("admin_log_account_change", { p_what: changed || "datos" });
+      if (sensitive || nameChanged) {
+        if (sensitive) {
+          const { error: authError } = await supabase.auth.signInWithPassword({ email, password: current });
+          if (authError) { setError("La contraseña actual no es correcta."); return; }
+        }
+        const { error: upError } = await supabase.auth.updateUser({
+          ...(emailChanged ? { email: mail.trim() } : {}),
+          ...(wantsPass ? { password: pass } : {}),
+          data: { name: n.trim() },
+        });
+        if (upError) { setError(upError.message.includes("same") ? "La nueva contraseña debe ser distinta a la actual." : upError.message); return; }
+
+        if (isAdmin) {
+          const changed = [emailChanged && "correo", wantsPass && "contraseña", nameChanged && "nombre"].filter(Boolean).join(", ");
+          await supabase.rpc("admin_log_account_change", { p_what: changed || "datos" });
+        }
       }
 
       if (emailChanged) {
         toast.info("Confirma tu nuevo correo", { description: `Te enviamos un enlace a ${mail.trim()}. Tu correo cambiará cuando lo abras.`, duration: 10000 });
       } else {
-        toast.success("Perfil actualizado", { description: wantsPass ? "Tu contraseña nueva ya está activa." : undefined });
+        toast.success("Perfil actualizado", {
+          description: phoneChanged ? "Tus pedidos ahora llegarán al nuevo WhatsApp." : wantsPass ? "Tu contraseña nueva ya está activa." : undefined,
+        });
       }
       setPass(""); setPass2(""); setCurrent("");
       router.refresh();
@@ -98,6 +116,16 @@ export function AccountForm({ email, name, isAdmin }: { email: string; name: str
           <input id="a-mail" type="email" required value={mail} onChange={(e) => setMail(e.target.value)} autoComplete="email" className="input" />
           {emailChanged && <p className="hint">Te enviaremos un enlace de confirmación al correo nuevo.</p>}
         </div>
+        {store && (
+          <div>
+            <label htmlFor="a-phone" className="label">Tu WhatsApp (donde llegan los pedidos)</label>
+            <div className="relative">
+              <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 flex w-16 items-center justify-center rounded-l-[0.875rem] border-r border-line-strong bg-bg text-sm font-bold text-ink-2">+591</span>
+              <input id="a-phone" required value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoComplete="tel-national" placeholder="71234567" className="input display pl-[4.75rem] text-xl font-bold" />
+            </div>
+            <p className="hint">{phoneChanged ? "Se actualiza también en el botón de WhatsApp de tu tienda." : "Es el mismo número de tu tienda. Si cambias de celular, edítalo aquí."}</p>
+          </div>
+        )}
 
         <fieldset className="space-y-4 border-t border-line pt-5">
           <legend className="display -mt-1 pr-2 text-lg font-extrabold">Cambiar contraseña <span className="text-sm font-normal text-ink-2">(opcional)</span></legend>

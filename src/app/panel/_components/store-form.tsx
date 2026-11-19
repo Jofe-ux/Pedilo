@@ -8,6 +8,7 @@ import { getBrowserClient } from "@/lib/supabase/browser";
 import { uploadImage } from "@/lib/upload";
 import type { OwnStore } from "@/lib/panel";
 import { SITE_HOST } from "@/lib/site";
+import { isValidPhone, localPhone, normalizePhone } from "@/lib/phone";
 import { ImagePicker } from "./image-picker";
 
 const RESERVED = ["login", "panel", "api", "admin", "app", "www"];
@@ -16,18 +17,13 @@ const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 
-// Acepta 71234567 o +591 71234567 y devuelve 59171234567.
-function normalizePhone(raw: string) {
-  const d = raw.replace(/\D/g, "");
-  return d.length === 8 ? `591${d}` : d;
-}
 
 export function StoreForm({ userId, store }: { userId: string; store?: OwnStore }) {
   const router = useRouter();
   const [name, setName] = useState(store?.name ?? "");
   const [slug, setSlug] = useState(store?.slug ?? "");
   const [description, setDescription] = useState(store?.description ?? "");
-  const [phone, setPhone] = useState(store?.whatsapp ?? "");
+  const [phone, setPhone] = useState(localPhone(store?.whatsapp));
   const [qrFile, setQrFile] = useState<File | null>(null);
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -37,7 +33,7 @@ export function StoreForm({ userId, store }: { userId: string; store?: OwnStore 
     e.preventDefault();
     setError(null);
     const whatsapp = normalizePhone(phone);
-    if (!/^[0-9]{8,15}$/.test(whatsapp)) return setError("Tu WhatsApp debe tener 8 dígitos, por ejemplo 71234567.");
+    if (!isValidPhone(whatsapp)) return setError("Tu WhatsApp debe tener 8 dígitos, por ejemplo 71234567.");
     if (!/^[a-z0-9][a-z0-9-]{2,39}$/.test(slug) || RESERVED.includes(slug))
       return setError("El link debe tener de 3 a 40 letras minúsculas, números o guiones, y no puede ser una palabra reservada.");
 
