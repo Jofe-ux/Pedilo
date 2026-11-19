@@ -14,6 +14,7 @@ export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
+  const [accepted, setAccepted] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const signup = mode === "signup";
@@ -103,7 +104,17 @@ export function LoginForm() {
                 </div>
               </div>
 
-              {msg && (
+              {signup && (
+              <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-bg p-3.5 text-sm">
+                <input type="checkbox" required checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[var(--brand)]" />
+                <span>
+                  Acepto los <Link href="/terminos" target="_blank" className="font-semibold text-brand-ink underline">Términos y condiciones</Link> y la{" "}
+                  <Link href="/privacidad" target="_blank" className="font-semibold text-brand-ink underline">Política de privacidad</Link>.
+                </span>
+              </label>
+            )}
+
+            {msg && (
                 <p role="alert" className={`rounded-2xl px-4 py-3 text-sm font-medium ${msg.ok ? "bg-green-soft text-green-ink" : "bg-red-soft text-red-ink"}`}>
                   {msg.text}
                 </p>

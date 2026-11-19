@@ -39,6 +39,26 @@ En Supabase → **Authentication → URL Configuration**:
 - [ ] En **Authentication → Providers → Email**, decide si exigirás confirmar el correo.
 - [ ] Cambiaste las contraseñas que usaste durante las pruebas.
 
+## Que Supabase no se pause (plan gratis)
+
+El plan gratis de Supabase **pausa el proyecto tras 7 días sin actividad**. Pedilo trae un "ping" en `/api/keep-alive` que hace una consulta mínima a la base de datos.
+
+**Opción A (ya incluida): cron de Vercel.** El archivo `vercel.json` programa una llamada **diaria**. No tienes que hacer nada: se activa solo en el despliegue de producción (Vercel → Settings → Cron Jobs para verla).
+
+**Opción B (respaldo): cron-job.org** (gratis).
+1. Crea una cuenta en cron-job.org → **Create cronjob**.
+2. URL: `https://TU-DOMINIO/api/keep-alive`
+3. Frecuencia: cada 2 o 3 días.
+4. Guarda. Si quieres protegerlo, define `CRON_SECRET` en Vercel y usa la URL `https://TU-DOMINIO/api/keep-alive?key=TU_SECRETO`.
+
+Comprueba que funciona abriendo esa URL en el navegador: debe responder `{"ok":true,...}`.
+
+> Si el proyecto ya se pausó, entra a supabase.com → tu proyecto → **Restore project**. El ping evita que vuelva a pasar, pero el plan gratis no incluye respaldos: cuando tengas clientes de pago, considera el plan Pro de Supabase.
+
+## Términos y privacidad
+
+Se ven en `/terminos` y `/privacidad` y se editan en **Admin → Legal**. Ejecuta la migración `0006_legal.sql` para cargar el texto inicial. Haz que un abogado los revise antes de lanzar.
+
 ## Sobre las claves
 - `NEXT_PUBLIC_*`: son públicas, van al navegador.
 - `SUPABASE_SERVICE_ROLE_KEY` y `VAPID_PRIVATE_KEY`: **secretas**. Solo en Vercel (variables del servidor), jamás en el código ni en GitHub.

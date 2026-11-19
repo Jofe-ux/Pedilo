@@ -138,7 +138,11 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-line py-8 text-center text-sm text-ink-2">
-        <MessageCircle size={16} className="mr-1 inline text-brand" aria-hidden /> Pedilo · Hecho para vendedores de Bolivia
+        <p><MessageCircle size={16} className="mr-1 inline text-brand" aria-hidden /> Pedilo · Hecho para vendedores de Bolivia</p>
+        <p className="mt-2 flex justify-center gap-4 font-semibold">
+          <Link href="/terminos" className="hover:text-brand hover:underline">Términos y condiciones</Link>
+          <Link href="/privacidad" className="hover:text-brand hover:underline">Política de privacidad</Link>
+        </p>
       </footer>
     </div>
   );

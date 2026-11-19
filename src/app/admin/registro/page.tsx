@@ -24,6 +24,7 @@ const META: Record<string, { Icon: LucideIcon; tone: string; text: (e: Entry) =>
   feedback_replied: { Icon: Check, tone: "bg-brand-soft text-brand-ink", text: (e) => `respondió un mensaje de “${e.store_label}”` },
   feedback_read: { Icon: Check, tone: "bg-line text-ink-2", text: (e) => `marcó como leído un mensaje de “${e.store_label}”` },
   feedback_resolved: { Icon: Check, tone: "bg-green-soft text-green-ink", text: (e) => `resolvió un mensaje de “${e.store_label}”` },
+  legal_saved: { Icon: Settings, tone: "bg-brand-soft text-brand-ink", text: (e) => `publicó cambios en “${e.store_label}”` },
   settings_saved: { Icon: Settings, tone: "bg-line text-ink-2", text: (e) => `cambió los ajustes de la plataforma (Bs ${String(e.details?.price)} / ${String(e.details?.days)} días)` },
 };
 

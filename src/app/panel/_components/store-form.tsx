@@ -11,7 +11,7 @@ import { SITE_HOST } from "@/lib/site";
 import { isValidPhone, localPhone, normalizePhone } from "@/lib/phone";
 import { ImagePicker } from "./image-picker";
 
-const RESERVED = ["login", "panel", "api", "admin", "app", "www"];
+const RESERVED = ["login", "panel", "api", "admin", "app", "www", "terminos", "privacidad", "legal"];
 
 const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")

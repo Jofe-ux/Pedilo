@@ -10,6 +10,8 @@ Tu tienda en un link: catálogo, pedidos ordenados por WhatsApp, QR de cobro y l
 - **Panel del vendedor** (`/panel`): pedidos de hoy, cierre del día, productos, promos, clientes frecuentes, estadísticas, horario, plan, perfil y sugerencias.
 - **Panel de administrador** (`/admin`): clientes, pagos por QR, estadísticas de la plataforma, mensajes de vendedores, registro de acciones y ajustes (límites y precio de los planes).
 - **Avisos de pedidos** en vivo y notificaciones push al celular.
+- **Términos y privacidad** públicos (`/terminos`, `/privacidad`), editables desde Admin → Legal.
+- **Ping diario** (`/api/keep-alive`) para que Supabase gratis no se pause; ver [`DEPLOY.md`](DEPLOY.md).
 
 ## Puesta en marcha
 
@@ -19,7 +21,7 @@ cp .env.example .env.local   # completa tus claves de Supabase
 npm run dev
 ```
 
-1. En Supabase → **SQL Editor**, ejecuta en orden los archivos de [`supabase/migrations`](supabase/migrations): `0001` a `0005`.
+1. En Supabase → **SQL Editor**, ejecuta en orden los archivos de [`supabase/migrations`](supabase/migrations): `0001` a `0006`.
 2. Hazte administrador (instrucciones al final de `0002_logo_admin.sql`).
 3. Abre <http://localhost:3000>.
 

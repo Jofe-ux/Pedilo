@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BarChart3, CreditCard, History, Inbox, Settings, Store, UserCog } from "lucide-react";
+import { BarChart3, CreditCard, History, Inbox, Scale, Settings, Store, UserCog } from "lucide-react";
 import { useOptimisticPath } from "@/components/use-optimistic-path";
 
 const TABS = [
@@ -10,6 +10,7 @@ const TABS = [
   { href: "/admin/mensajes", label: "Mensajes", Icon: Inbox },
   { href: "/admin/estadisticas", label: "Estadísticas", Icon: BarChart3 },
   { href: "/admin/registro", label: "Registro", Icon: History },
+  { href: "/admin/legal", label: "Legal", Icon: Scale },
   { href: "/admin/ajustes", label: "Ajustes", Icon: Settings },
   { href: "/admin/cuenta", label: "Mi cuenta", Icon: UserCog },
 ];

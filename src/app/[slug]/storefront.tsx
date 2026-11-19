@@ -236,8 +236,10 @@ export function Storefront({ store, products, categories }: { store: Store; prod
           </>
         )}
 
-        <p className="mt-10 flex items-center justify-center gap-2 text-xs text-ink-3">
-          <LogoMark size={18} /> Tienda hecha con Pedilo
+        <p className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-ink-3">
+          <span className="inline-flex items-center gap-2"><LogoMark size={18} /> Tienda hecha con Pedilo</span>
+          <a href="/privacidad" target="_blank" className="font-semibold underline-offset-2 hover:text-brand hover:underline">Privacidad</a>
+          <a href="/terminos" target="_blank" className="font-semibold underline-offset-2 hover:text-brand hover:underline">Términos</a>
         </p>
       </main>
 
@@ -391,6 +393,9 @@ export function Storefront({ store, products, categories }: { store: Store; prod
               {pending || sent ? <Loader2 size={20} className="animate-spin" aria-hidden /> : <WhatsAppIcon size={20} />}
               {sent ? "Abriendo WhatsApp…" : pending ? "Registrando pedido…" : status.open ? "Enviar pedido por WhatsApp" : "Tienda cerrada"}
             </button>
+            <p className="mt-2 text-center text-xs text-ink-2">
+              Usamos tu nombre y celular solo para tu pedido. <a href="/privacidad" target="_blank" className="font-semibold underline hover:text-brand">Ver privacidad</a>
+            </p>
           </div>
         )}
       </dialog>
